@@ -1,0 +1,28 @@
+[package]
+name = "oxipod-launcher"
+version = "0.1.0"
+edition = "2024"
+description = "Controller-first gpui gaming launcher, modular game providers, and cold-hibernating session supervisor for Oxipod."
+license = "GPL-3.0-only"
+repository = "https://github.com/Oxipod/oxipod-launcher"
+readme = "README.md"
+keywords = ["oxipod", "gpui", "launcher", "emulator", "steam"]
+categories = ["gui", "games"]
+
+[dependencies]
+gpui = { version = "0.2.2", default-features = false, features = ["x11", "font-kit"] }
+libc = "0.2"
+oxipod-core = { path = "../oxipod-core" }
+oxipod-sys = { path = "../oxipod-sys" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+toml = "0.8"
+tracing = "0.1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
